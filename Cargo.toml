@@ -1,0 +1,17 @@
+[package]
+name = "ftts-website"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+wasm-bindgen = "=0.2.105"
+js-sys = "=0.3.82"
+web-sys = { version = "=0.3.82", features = [
+  "CssStyleDeclaration", "Document", "DomRect", "DomTokenList", "Element", "Event", "EventTarget",
+  "FormData", "HtmlButtonElement", "HtmlElement", "HtmlFormElement", "IntersectionObserver",
+  "IntersectionObserverEntry", "IntersectionObserverInit", "KeyboardEvent", "MediaQueryList",
+  "MouseEvent", "Node", "NodeList", "PointerEvent", "Window"
+] }
