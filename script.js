@@ -59,3 +59,25 @@ if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-moti
   elements.forEach((element) => observer.observe(element));
   document.documentElement.classList.add('motion-ready');
 }
+
+// Add a subtle sense of depth for visitors using a fine pointer.
+const heroArt = document.querySelector('.hero-art');
+const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)');
+const pointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+let artFrame;
+heroArt.addEventListener('pointermove', (event) => {
+  if (!motionQuery.matches || !pointerQuery.matches) return;
+  const bounds = heroArt.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  cancelAnimationFrame(artFrame);
+  artFrame = requestAnimationFrame(() => {
+    heroArt.style.setProperty('--pointer-x', `${x * 12}px`);
+    heroArt.style.setProperty('--pointer-y', `${y * 12}px`);
+  });
+});
+heroArt.addEventListener('pointerleave', () => {
+  cancelAnimationFrame(artFrame);
+  heroArt.style.removeProperty('--pointer-x');
+  heroArt.style.removeProperty('--pointer-y');
+});
